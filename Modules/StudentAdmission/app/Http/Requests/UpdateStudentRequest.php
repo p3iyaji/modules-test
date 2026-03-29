@@ -11,7 +11,12 @@ class UpdateStudentRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [];
+        return [
+            'application_id' => 'nullable',
+            'expires_at' => ['nullable', 'date', 'after:accepted_at'],
+            'accepted_at' => ['nullable', 'date'],
+            'rejected_at' => ['nullable', 'date', 'after_or_equal:now'],
+        ];
     }
 
     /**

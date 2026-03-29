@@ -9,9 +9,11 @@
                             <x-layouts.sidebar-link href="{{ route('dashboard') }}" icon='fas-house'
                                 :active="request()->routeIs('dashboard*')">Dashboard</x-layouts.sidebar-link>
 
-                                @if(Gate::check('viewAny', \Modules\StudentAdmission\Models\Application::class) || 
-                                Gate::check('viewAny', \Modules\StudentAdmission\Models\Student::class) || 
-                                Gate::check('viewAny', \Modules\StudentAdmission\Models\Course::class))
+                                @if(
+    Gate::check('viewAny', \Modules\StudentAdmission\Models\Application::class) ||
+    Gate::check('viewAny', \Modules\StudentAdmission\Models\Student::class) ||
+    Gate::check('viewAny', \Modules\StudentAdmission\Models\Course::class)
+)
                             <!-- Student Admissions -->
 
                             <x-layouts.sidebar-two-level-link-parent title="Student Admissions" icon="fas-house"
@@ -20,9 +22,63 @@
                                 <x-layouts.sidebar-two-level-link href="{{ route('studentadmission.applications.index') }}" icon='fas-house'
                                     :active="request()->routeIs('studentadmission.applications*')">Applications</x-layouts.sidebar-two-level-link>
                                 @endcan
+
+                                @can('viewAny', \Modules\StudentAdmission\Models\Course::class)
+                                <x-layouts.sidebar-two-level-link href="{{ route('studentadmission.courses.index') }}" icon='fas-house'
+                                    :active="request()->routeIs('studentadmission.courses*')">Courses</x-layouts.sidebar-two-level-link>
+                                @endcan
+
+                                @can('viewAny', \Modules\StudentAdmission\Models\Student::class)
+                                <x-layouts.sidebar-two-level-link href="{{ route('studentadmission.students.index') }}" icon='fas-house'
+                                    :active="request()->routeIs('studentadmission.students*')">Students</x-layouts.sidebar-two-level-link>
+                                @endcan
                             </x-layouts.sidebar-two-level-link-parent>
 
                            @endif
+
+                            @if(
+    Gate::check('viewAny', \Modules\Exams\Models\Exam::class) ||
+    Gate::check('viewAny', \Modules\Exams\Models\Grade::class)
+)
+                                <!-- Exams -->
+
+                                <x-layouts.sidebar-two-level-link-parent title="Exams" icon="fas-house"
+                                    :active="request()->routeIs('exams*')">
+                                    @can('viewAny', \Modules\Exams\Models\Exam::class)
+                                        <x-layouts.sidebar-two-level-link href="{{ route('exams.exams.index') }}" icon='fas-house'
+                                            :active="request()->routeIs('exams.exams*')">Exams</x-layouts.sidebar-two-level-link>
+                                    @endcan
+
+                                    @can('viewAny', \Modules\Exams\Models\Grade::class)
+                                        <x-layouts.sidebar-two-level-link href="{{ route('exams.grades.index') }}" icon='fas-house'
+                                            :active="request()->routeIs('exams.grades*')">Grades</x-layouts.sidebar-two-level-link>
+                                    @endcan
+                                    
+                                </x-layouts.sidebar-two-level-link-parent>
+
+                            @endif
+
+                            @if(
+                                    Gate::check('viewAny', \Modules\Library\Models\Book::class) ||
+                                    Gate::check('viewAny', \Modules\Library\Models\Loan::class)
+                                )
+                                <!-- Library-->
+
+                                <x-layouts.sidebar-two-level-link-parent title="Library" icon="fas-house" :active="request()->routeIs('library*')">
+                                    @can('viewAny', \Modules\Library\Models\Book::class)
+                                        <x-layouts.sidebar-two-level-link href="{{ route('library.books.index') }}" icon='fas-house'
+                                            :active="request()->routeIs('library.books*')">Books</x-layouts.sidebar-two-level-link>
+                                    @endcan
+
+                                    @can('viewAny', \Modules\Library\Models\Loan::class)
+                                        <x-layouts.sidebar-two-level-link href="{{ route('library.loans.index') }}" icon='fas-house'
+                                            :active="request()->routeIs('library.loans*')">Loans</x-layouts.sidebar-two-level-link>
+                                    @endcan
+                                    
+
+                                </x-layouts.sidebar-two-level-link-parent>
+
+                            @endif
                         </ul>
                     </nav>
                 </div>

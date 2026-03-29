@@ -2,8 +2,11 @@
 
 namespace Modules\StudentAdmission\Http\Controllers;
 
+use Modules\StudentAdmission\Models\Course;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Modules\StudentAdmission\Http\Requests\StoreCourseRequest;
+use Modules\StudentAdmission\Http\Requests\UpdateCourseRequest;
 
 class CourseController extends Controller
 {
@@ -12,7 +15,10 @@ class CourseController extends Controller
      */
     public function index()
     {
-        return view('studentadmission::index');
+        Gate::authorize('viewAny', Course::class);
+
+        $courses = Course::paginate(15);
+        return view('studentadmission::courses.index', compact('courses'));
     }
 
     /**
@@ -20,37 +26,61 @@ class CourseController extends Controller
      */
     public function create()
     {
-        return view('studentadmission::create');
+        Gate::authorize('create', Course::class);
+
+        return view('studentadmission::courses.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request) {}
+    public function store(StoreCourseRequest $request)
+    {
+        Gate::authorize('create', Course::class);
+
+        $course = Course::create($request->validated());
+        return redirect()->route('studentadmission.courses.show', compact('course'))->with('success', 'Course created successfully.');
+    }
 
     /**
      * Show the specified resource.
      */
-    public function show($id)
+    public function show(Course $course)
     {
-        return view('studentadmission::show');
+        Gate::authorize('view', $course);
+
+        return view('studentadmission::courses.show', compact('course'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit($id)
+    public function edit(Course $course)
     {
-        return view('studentadmission::edit');
+        Gate::authorize('update', $course);
+
+        return view('studentadmission::courses.edit', compact('course'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id) {}
+    public function update(UpdateCourseRequest $request, Course $course)
+    {
+        $course->update($request->validated());
+
+        return redirect()->route('studentadmission.courses.show', compact('course'))->with('success', 'Course updated successfully.');
+    }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id) {}
+    public function destroy(Course $course)
+    {
+        Gate::authorize('delete', $course);
+
+        $course->delete();
+
+        return redirect()->route('studentadmission.courses.index')->with('success', 'Course deleted successfully.');
+    }
 }
