@@ -1,3 +1,5 @@
 {
-    "StudentAdmission": true
+    "StudentAdmission": true,
+    "Exams": true,
+    "Library": true
 }
