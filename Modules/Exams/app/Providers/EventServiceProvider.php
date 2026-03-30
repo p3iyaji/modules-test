@@ -3,6 +3,8 @@
 namespace Modules\Exams\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Modules\Exams\Events\GradeRecorded;
+use Modules\StudentAdmission\Listeners\UpdateStudentGrade;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -11,7 +13,11 @@ class EventServiceProvider extends ServiceProvider
      *
      * @var array<string, array<int, string>>
      */
-    protected $listen = [];
+    protected $listen = [
+        GradeRecorded::class => [
+            UpdateStudentGrade::class,
+        ],
+    ];
 
     /**
      * Indicates if events should be discovered.

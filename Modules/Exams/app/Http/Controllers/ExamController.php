@@ -7,9 +7,11 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use App\Enums\Role;
 use App\Models\User;
+use Modules\Exams\Events\GradeRecorded;
 use Modules\Exams\Http\Requests\StoreExamRequest;
 use Modules\Exams\Http\Requests\UpdateExamRequest;
 use Modules\Exams\Models\Exam;
+use Modules\Exams\Models\Grade;
 use Modules\StudentAdmission\Services\CourseService;
 
 class ExamController
