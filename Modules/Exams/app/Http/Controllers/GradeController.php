@@ -5,6 +5,7 @@ namespace Modules\Exams\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
+use Modules\Exams\Events\GradeRecorded;
 use Modules\Exams\Http\Requests\StoreGradeRequest;
 use Modules\Exams\Http\Requests\UpdateGradeRequest;
 use Modules\Exams\Models\Exam;
@@ -53,6 +54,8 @@ class GradeController
         Gate::authorize('create', Grade::class);
 
         $grade = Grade::create($request->validated());
+
+        GradeRecorded::dispatch($grade);
 
         return redirect()
             ->route('exams.grades.show', $grade)
